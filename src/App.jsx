@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useCallback } from "react";
 import "./App.css";
 
 function App() {
@@ -25,18 +25,18 @@ function App() {
       });
   };
 
-  const addPhoto = (photoData) => {
+  const addPhoto = useCallback((photoData) => {
     try {
       if (!photoData) return;
-
       setPhotos((prev) => [...prev, photoData]);
+
       console.log("photo has been added");
     } catch (error) {
       console.error(`Unable to add photo: ${error}`);
     }
-  };
+  }, []);
 
-  const takePhoto = () => {
+  const takePhoto = useCallback(() => {
     try {
       if (cameraActive && cameraRef.current && photoRef.current) {
         const cameraFeed = cameraRef.current;
@@ -51,14 +51,15 @@ function App() {
         context.drawImage(cameraFeed, 0, 0, photo.width, photo.height);
 
         const photoData = photo.toDataURL("image/png");
-        console.log(`photo captured : ${photoData}`);
+        console.log("photo captured");
+        // console.log(`photo captured : ${photoData}`);
 
         addPhoto(photoData);
       }
     } catch (error) {
       console.error(`Unable to capture photo: ${error}`);
     }
-  };
+  }, [cameraActive, addPhoto]);
 
   const clearPhoto = () => {
     try {
@@ -74,6 +75,21 @@ function App() {
       console.error(`Unable to clear photo: ${error}`);
     }
   };
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.code === "Space") {
+        event.preventDefault();
+        takePhoto();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [takePhoto]);
 
   useEffect(() => {
     console.log(photos);
