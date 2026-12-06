@@ -1,9 +1,9 @@
-import { useRef, useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import "./App.css";
 
 function App() {
-  const camera = useRef(null);
-  const photo = useRef(null);
+  const cameraRef = useRef(null);
+  const photoRef = useRef(null);
 
   const [cameraActive, setCameraActive] = useState(false);
 
@@ -11,7 +11,7 @@ function App() {
     navigator.mediaDevices
       .getUserMedia({ video: true, audio: false })
       .then((stream) => {
-        let cameraFeed = camera.current;
+        let cameraFeed = cameraRef.current;
         cameraFeed.srcObject = stream;
         cameraFeed.play();
 
@@ -25,11 +25,40 @@ function App() {
   };
 
   const takePhoto = () => {
-    console.log("photo captured");
+    try {
+      if (cameraActive && cameraRef && photoRef) {
+        const cameraFeed = cameraRef.current;
+        const photo = photoRef.current;
+
+        photo.width = cameraFeed.videoWidth;
+        photo.height = cameraFeed.videoHeight;
+        const context = photo.getContext("2d");
+
+        context.translate(photo.width, 0);
+        context.scale(-1, 1);
+        context.drawImage(cameraFeed, 0, 0, photo.width, photo.height);
+
+        const photoData = photo.toDataURL("image/png");
+        console.log(`photo captured : ${photoData}`);
+      }
+    } catch (error) {
+      console.error(`Unable to capture photo: ${error}`);
+    }
   };
 
   const clearPhoto = () => {
-    console.log("photo cleared");
+    try {
+      if (photoRef.current) {
+        const photo = photoRef.current;
+        const context = photo.getContext("2d");
+
+        context.clearRect(0, 0, photo.width, photo.height);
+      }
+
+      console.log("photo cleared");
+    } catch (error) {
+      console.error(`Unable to clear photo: ${error}`);
+    }
   };
 
   return (
@@ -45,14 +74,20 @@ function App() {
         <section className="flex gap-10 items-center">
           <div className="bg-pink-300 w-70 h-70 flex flex-col">
             <div className="h-full">
-              <video ref={camera} className="object-cover h-full scale-x-[-1]">
+              <video
+                ref={cameraRef}
+                className="object-cover h-full scale-x-[-1]"
+              >
                 Allow camera access to take photos
               </video>
             </div>
 
             <div>
               <button
-                onClick={takePhoto}
+                onClick={(e) => {
+                  takePhoto();
+                  e.preventDefault();
+                }}
                 className="w-full bg-red-500 hover:cursor-pointer"
               >
                 Take Photo
@@ -61,13 +96,16 @@ function App() {
           </div>
 
           <div className="bg-blue-300 w-70 h-70 flex flex-col">
-            <canvas ref={photo} className="object-cover h-full">
+            <canvas ref={photoRef} className="object-cover h-full">
               Photos will appear here
             </canvas>
 
             <div>
               <button
-                onClick={clearPhoto}
+                onClick={(e) => {
+                  clearPhoto();
+                  e.preventDefault();
+                }}
                 className="w-full bg-red-500 hover:cursor-pointer"
               >
                 Clear Photo
