@@ -78,7 +78,7 @@ function App() {
 
   useEffect(() => {
     const handleKeyDown = (event) => {
-      if (event.code === "Space") {
+      if (event.code === "Space" && !event.repeat) {
         event.preventDefault();
         takePhoto();
       }
