@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import "./App.css";
 
 function App() {
@@ -6,6 +6,7 @@ function App() {
   const photoRef = useRef(null);
 
   const [cameraActive, setCameraActive] = useState(false);
+  const [photos, setPhotos] = useState([]);
 
   const getCameraFeed = () => {
     navigator.mediaDevices
@@ -15,8 +16,8 @@ function App() {
         cameraFeed.srcObject = stream;
         cameraFeed.play();
 
-        console.log("camera initialized");
         setCameraActive(true);
+        console.log("camera initialized");
       })
       .catch((error) => {
         setCameraActive(false);
@@ -24,9 +25,20 @@ function App() {
       });
   };
 
+  const addPhoto = (photoData) => {
+    try {
+      if (!photoData) return;
+
+      setPhotos((prev) => [...prev, photoData]);
+      console.log("photo has been added");
+    } catch (error) {
+      console.error(`Unable to add photo: ${error}`);
+    }
+  };
+
   const takePhoto = () => {
     try {
-      if (cameraActive && cameraRef && photoRef) {
+      if (cameraActive && cameraRef.current && photoRef.current) {
         const cameraFeed = cameraRef.current;
         const photo = photoRef.current;
 
@@ -40,6 +52,8 @@ function App() {
 
         const photoData = photo.toDataURL("image/png");
         console.log(`photo captured : ${photoData}`);
+
+        addPhoto(photoData);
       }
     } catch (error) {
       console.error(`Unable to capture photo: ${error}`);
@@ -60,6 +74,10 @@ function App() {
       console.error(`Unable to clear photo: ${error}`);
     }
   };
+
+  useEffect(() => {
+    console.log(photos);
+  }, [photos]);
 
   return (
     <>
@@ -114,7 +132,15 @@ function App() {
           </div>
         </section>
 
-        <section className="bg-green-300 w-150 h-40"></section>
+        <section className="bg-green-300 w-150 h-40">
+          <div className="grid">
+            {photos.map((photo, index) => (
+              <div key={index}>
+                <img src={photo} alt={`photo ${index + 1}`} />
+              </div>
+            ))}
+          </div>
+        </section>
       </main>
     </>
   );
