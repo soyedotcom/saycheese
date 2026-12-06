@@ -2,83 +2,81 @@ import { useRef, useEffect, useState } from "react";
 import "./App.css";
 
 function App() {
-  const cameraRef = useRef(null);
-  const photoRef = useRef(null);
+  const camera = useRef(null);
+  const photo = useRef(null);
 
-  const width = 400;
-  const height = 400;
-
-  const [hasPhoto, setHasPhoto] = useState(false);
+  const width = 320;
+  const height = 320;
+  const [cameraActive, setCameraActive] = useState(false);
 
   const getCameraFeed = () => {
     navigator.mediaDevices
-      .getUserMedia({
-        video: true,
-        audio: false,
-      })
+      .getUserMedia({ video: true, audio: false })
       .then((stream) => {
-        let video = cameraRef.current;
-        video.srcObject = stream;
-        video.play();
+        let cameraFeed = camera.current;
+        cameraFeed.srcObject = stream;
+        cameraFeed.play();
+
+        console.log("camera initialized");
+        setCameraActive(true);
       })
       .catch((error) => {
-        console.error(error);
+        setCameraActive(false);
+        console.error(`Unable to access camera: ${error}`);
       });
   };
 
   const takePhoto = () => {
-    let camera = cameraRef.current;
-    let photo = photoRef.current;
-
-    photo.width = width;
-    photo.height = height;
-
-    let ctx = photo.getContext("2d");
-    ctx.drawImage(camera, 0, 0, width, height);
-
-    setHasPhoto(true);
+    console.log("photo captured");
   };
 
   const clearPhoto = () => {
-    let photo = photoRef.current;
-    let ctx = photo.getContext("2d");
-
-    ctx.clearRect(0, 0, width, height);
-
-    setHasPhoto(false);
+    console.log("photo cleared");
   };
-
-  useEffect(() => {
-    getCameraFeed();
-  }, []);
 
   return (
     <>
-      <main className="flex gap-10">
-        <div className="flex flex-col gap-5 items-center p-10">
-          <video
-            ref={cameraRef}
-            className="h-[400px] w-[400px] rounded-2xl"
-          ></video>
+      <main className="flex flex-col items-center gap-10 m-5">
+        <button
+          onClick={getCameraFeed}
+          className="hover:cursor-pointer bg-violet-400 p-2"
+        >
+          Start taking photos!
+        </button>
 
-          <button
-            onClick={takePhoto}
-            className="bg-red-500 rounded-full mt-auto outline-2 outline-offset-1 w-12 h-12 hover:cursor-pointer"
-          ></button>
-        </div>
+        <section className="flex gap-10 items-center">
+          <div className="bg-pink-300 w-70 h-70 flex flex-col">
+            <div className="h-full">
+              <video ref={camera}>Allow camera access to take photos</video>
+            </div>
 
-        <div className="flex flex-col gap-10 items-center p-10">
-          <div>
-            <canvas
-              ref={photoRef}
-              className="rounded-2xl bg-red-500 w-[400px] aspect-square object-cover"
-            ></canvas>
+            <div>
+              <button
+                onClick={takePhoto}
+                className="w-full bg-red-500 hover:cursor-pointer"
+              >
+                Take Photo
+              </button>
+            </div>
           </div>
 
-          <button onClick={clearPhoto} className="hover:cursor-pointer">
-            Close
-          </button>
-        </div>
+          <div className="bg-blue-300 w-70 h-70 flex flex-col">
+            <canvas ref={photo} className="h-full">
+              Photos will appear here
+            </canvas>
+
+            <div>
+              <button
+                onClick={clearPhoto}
+                className="w-full bg-red-500 hover:cursor-pointer"
+              >
+                Clear Photo
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-green-300 w-150 h-40"></section>
       </main>
     </>
   );
