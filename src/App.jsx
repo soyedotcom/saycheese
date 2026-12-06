@@ -5,8 +5,6 @@ function App() {
   const camera = useRef(null);
   const photo = useRef(null);
 
-  const width = 320;
-  const height = 320;
   const [cameraActive, setCameraActive] = useState(false);
 
   const getCameraFeed = () => {
@@ -47,7 +45,9 @@ function App() {
         <section className="flex gap-10 items-center">
           <div className="bg-pink-300 w-70 h-70 flex flex-col">
             <div className="h-full">
-              <video ref={camera}>Allow camera access to take photos</video>
+              <video ref={camera} className="object-cover h-full scale-x-[-1]">
+                Allow camera access to take photos
+              </video>
             </div>
 
             <div>
@@ -61,7 +61,7 @@ function App() {
           </div>
 
           <div className="bg-blue-300 w-70 h-70 flex flex-col">
-            <canvas ref={photo} className="h-full">
+            <canvas ref={photo} className="object-cover h-full">
               Photos will appear here
             </canvas>
 
