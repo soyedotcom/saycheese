@@ -2,18 +2,22 @@ import { useRef, useEffect, useState } from "react";
 import "./App.css";
 
 function App() {
-  const videoRef = useRef(null);
+  const cameraRef = useRef(null);
   const photoRef = useRef(null);
+
+  const width = 400;
+  const height = 400;
 
   const [hasPhoto, setHasPhoto] = useState(false);
 
-  const getVideo = () => {
+  const getCameraFeed = () => {
     navigator.mediaDevices
       .getUserMedia({
-        video: { width: 300, height: 300 },
+        video: true,
+        audio: false,
       })
       .then((stream) => {
-        let video = videoRef.current;
+        let video = cameraRef.current;
         video.srcObject = stream;
         video.play();
       })
@@ -23,47 +27,38 @@ function App() {
   };
 
   const takePhoto = () => {
-    const width = 300;
-    const height = 300;
-
-    let video = videoRef.current;
+    let camera = cameraRef.current;
     let photo = photoRef.current;
 
     photo.width = width;
     photo.height = height;
 
     let ctx = photo.getContext("2d");
-    ctx.drawImage(video, 0, 0, width, height);
+    ctx.drawImage(camera, 0, 0, width, height);
 
     setHasPhoto(true);
   };
 
-  const closePhoto = () => {
+  const clearPhoto = () => {
     let photo = photoRef.current;
     let ctx = photo.getContext("2d");
 
-    ctx.clearRect(0, 0, photo.width, photo.height);
+    ctx.clearRect(0, 0, width, height);
 
     setHasPhoto(false);
   };
 
   useEffect(() => {
-    getVideo();
+    getCameraFeed();
   }, []);
 
   return (
     <>
-      <main className="m-10 flex flex-col gap-10">
-        <h1 className="text-center text-2xl my-10 font-bold">
-          Come take a photo!
-        </h1>
-
-        <div id="camera" className="flex flex-col gap-10 items-center p-10">
+      <main className="flex gap-10">
+        <div className="flex flex-col gap-5 items-center p-10">
           <video
-            ref={videoRef}
-            autoPlay
-            playsInline
-            className="camera-preview"
+            ref={cameraRef}
+            className="h-[400px] w-[400px] rounded-2xl"
           ></video>
 
           <button
@@ -72,12 +67,15 @@ function App() {
           ></button>
         </div>
 
-        <div id="photo" className={"result" + (hasPhoto ? hasPhoto : "")}>
+        <div className="flex flex-col gap-10 items-center p-10">
           <div>
-            <canvas ref={photoRef}></canvas>
+            <canvas
+              ref={photoRef}
+              className="rounded-2xl bg-red-500 w-[400px] aspect-square object-cover"
+            ></canvas>
           </div>
 
-          <button onClick={closePhoto} className="hover:cursor-pointer">
+          <button onClick={clearPhoto} className="hover:cursor-pointer">
             Close
           </button>
         </div>
