@@ -18,10 +18,16 @@ const Photobooth = () => {
 
   return (
     <>
-      <main className="flex flex-col items-center gap-10 m-5">
-        <Camera addPhoto={addPhoto} />
+      <main className="relative flex flex-row items-center justify-center align-middle m-10">
+        <aside className="absolute left-0">Filters</aside>
 
-        <Gallery photos={photos} />
+        <section>
+          <Camera addPhoto={addPhoto} />
+        </section>
+
+        <aside className="absolute right-0">
+          <Gallery photos={photos} />
+        </aside>
       </main>
     </>
   );

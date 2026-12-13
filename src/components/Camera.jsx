@@ -70,16 +70,16 @@ const Camera = ({ addPhoto }) => {
   }, []);
 
   return (
-    <div>
+    <div className="flex flex-col gap-10 items-center">
       <button
         onClick={getCameraFeed}
-        className="hover:cursor-pointer bg-violet-400 p-2"
+        className="hover:cursor-pointer bg-violet-400 p-2 rounded-md"
       >
         Start taking photos!
       </button>
 
       <section className="flex gap-10 items-center">
-        <div className="bg-pink-300 w-70 h-70 flex flex-col">
+        <div className="bg-pink-300 w-full h-full flex flex-col">
           <div className="h-full">
             <video ref={cameraRef} className="object-cover h-full scale-x-[-1]">
               Allow camera access to take photos
