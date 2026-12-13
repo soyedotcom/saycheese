@@ -14,17 +14,15 @@ const Home = () => {
           </div>
 
           <div className="absolute z-10 flex w-screen h-screen justify-center items-center">
-            <div>
+            <Link to="/photobooth">
               <img
                 src="camera.png"
                 alt="hero_camera_image"
-                className="w-[20vw] object-contain hover:rotate-5 transition duration-200"
+                className="w-[20vw] object-contain hover:rotate-5 hover:cursor-pointer transition duration-200"
               />
-            </div>
+            </Link>
           </div>
         </div>
-
-        <Link to="/photobooth"></Link>
       </main>
     </>
   );
