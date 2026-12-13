@@ -1,6 +1,7 @@
 import { useState, useCallback } from "react";
 import Camera from "../components/Camera";
 import Gallery from "../components/Gallery";
+import Settings from "../components/Settings";
 
 const Photobooth = () => {
   const [photos, setPhotos] = useState([]);
@@ -19,8 +20,8 @@ const Photobooth = () => {
   return (
     <>
       <main className="flex items-center justify-around w-screen h-screen p-10">
-        <aside className="bg-blue-300 h-full w-full max-w-[20vw]">
-          Filters
+        <aside className="h-full w-full max-w-[20vw]">
+          <Settings />
         </aside>
 
         <section className="flex-1 flex items-center justify-center">
