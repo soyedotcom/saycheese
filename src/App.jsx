@@ -1,4 +1,4 @@
-import { Routes, Route, Link } from "react-router";
+import { Routes, Route } from "react-router";
 import Photobooth from "./pages/Photobooth";
 import "./App.css";
 
