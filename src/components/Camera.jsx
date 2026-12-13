@@ -70,7 +70,7 @@ const Camera = ({ addPhoto }) => {
   }, []);
 
   return (
-    <div className="flex flex-col gap-10 items-center">
+    <div className="flex flex-col gap-5 items-center">
       <button
         onClick={getCameraFeed}
         className="hover:cursor-pointer bg-violet-400 p-2 rounded-md"
@@ -79,11 +79,11 @@ const Camera = ({ addPhoto }) => {
       </button>
 
       <section className="flex gap-10 items-center">
-        <div className="bg-pink-300 w-full h-full flex flex-col items-center gap-5">
-          <div className="h-full">
+        <div className="flex flex-col items-center gap-5">
+          <div className="relative w-[35vw] overflow-hidden aspect-square bg-black">
             <video
               ref={cameraRef}
-              className="object-cover h-full scale-x-[-1]"
+              className="absolute inset-0 object-cover w-full h-full scale-x-[-1]"
             ></video>
           </div>
 
