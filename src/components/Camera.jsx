@@ -79,11 +79,12 @@ const Camera = ({ addPhoto }) => {
       </button>
 
       <section className="flex gap-10 items-center">
-        <div className="bg-pink-300 w-full h-full flex flex-col">
+        <div className="bg-pink-300 w-full h-full flex flex-col items-center gap-5">
           <div className="h-full">
-            <video ref={cameraRef} className="object-cover h-full scale-x-[-1]">
-              Allow camera access to take photos
-            </video>
+            <video
+              ref={cameraRef}
+              className="object-cover h-full scale-x-[-1]"
+            ></video>
           </div>
 
           <div>
@@ -92,10 +93,8 @@ const Camera = ({ addPhoto }) => {
                 takePhoto();
                 e.preventDefault();
               }}
-              className="w-full bg-red-500 hover:cursor-pointer"
-            >
-              Take Photo
-            </button>
+              className="bg-red-500 rounded-full mt-auto outline-2 outline-offset-1 w-12 h-12 hover:cursor-pointer"
+            ></button>
           </div>
         </div>
       </section>
