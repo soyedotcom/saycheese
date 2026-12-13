@@ -6,18 +6,16 @@ const Gallery = ({ photos }) => {
   }, [photos]);
 
   return (
-    <section className="bg-green-300  flex items-center p-5">
-      <div className="grid grid-cols-3 gap-5">
-        {photos.map((photo, index) => (
-          <div key={index}>
-            <img
-              className="object-cover aspect-square"
-              src={photo}
-              alt={`photo ${index + 1}`}
-            />
-          </div>
-        ))}
-      </div>
+    <section className="bg-green-300 flex flex-col items-center gap-5">
+      {photos.map((photo, index) => (
+        <div key={index}>
+          <img
+            className="object-cover w-35 aspect-square"
+            src={photo}
+            alt={`photo ${index + 1}`}
+          />
+        </div>
+      ))}
     </section>
   );
 };
