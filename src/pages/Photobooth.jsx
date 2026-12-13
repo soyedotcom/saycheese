@@ -18,7 +18,7 @@ const Photobooth = () => {
 
   return (
     <>
-      <main className="flex items-center justify-around w-screen h-screen px-10">
+      <main className="flex items-center justify-around w-screen h-screen p-10">
         <aside className="bg-blue-300 h-full w-full max-w-[20vw]">
           Filters
         </aside>
@@ -27,7 +27,7 @@ const Photobooth = () => {
           <Camera addPhoto={addPhoto} />
         </section>
 
-        <aside className="bg-blue-300 h-full w-full max-w-[20vw]">
+        <aside className="h-full w-full max-w-[20vw]">
           <Gallery photos={photos} />
         </aside>
       </main>

@@ -71,16 +71,11 @@ const Camera = ({ addPhoto }) => {
 
   return (
     <div className="flex flex-col gap-5 items-center">
-      <button
-        onClick={getCameraFeed}
-        className="hover:cursor-pointer bg-violet-400 p-2 rounded-md"
-      >
-        Start taking photos!
-      </button>
-
       <section className="flex gap-10 items-center">
         <div className="flex flex-col items-center gap-5">
-          <div className="relative w-[35vw] overflow-hidden aspect-square bg-black">
+          <h1>SMILE AND SAY CHEESE</h1>
+
+          <div className="flex justify-center items-center relative w-[35vw] overflow-hidden aspect-square bg-black">
             <video
               ref={cameraRef}
               className="absolute inset-0 object-cover w-full h-full scale-x-[-1]"
@@ -88,13 +83,22 @@ const Camera = ({ addPhoto }) => {
           </div>
 
           <div>
-            <button
-              onClick={(e) => {
-                takePhoto();
-                e.preventDefault();
-              }}
-              className="bg-red-500 rounded-full mt-auto outline-2 outline-offset-1 w-12 h-12 hover:cursor-pointer"
-            ></button>
+            {cameraActive ? (
+              <button
+                onClick={(e) => {
+                  takePhoto();
+                  e.preventDefault();
+                }}
+                className="bg-red-500 rounded-full mt-auto outline-2 outline-offset-1 w-12 h-12 hover:cursor-pointer"
+              ></button>
+            ) : (
+              <button
+                onClick={getCameraFeed}
+                className="hover:cursor-pointer bg-violet-400 p-2 rounded-md"
+              >
+                Start taking photos!
+              </button>
+            )}
           </div>
         </div>
       </section>

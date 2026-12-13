@@ -6,7 +6,7 @@ const Gallery = ({ photos }) => {
   }, [photos]);
 
   return (
-    <section className="bg-green-300 flex flex-col items-center gap-5">
+    <section className="flex flex-col items-center p-5 gap-5 h-full overflow-y-auto scrollbar-thin shadow-md rounded-md">
       {photos.map((photo, index) => (
         <div key={index} className="bg-white p-3 pb-15">
           <img
