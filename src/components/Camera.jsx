@@ -1,45 +1,46 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 
-const Camera = () => {
+const Camera = ({ addPhoto }) => {
   const cameraRef = useRef(null);
   const [cameraActive, setCameraActive] = useState(false);
 
-  const getCameraFeed = () => {
-    navigator.mediaDevices
-      .getUserMedia({ video: true, audio: false })
-      .then((stream) => {
-        let cameraFeed = cameraRef.current;
-        cameraFeed.srcObject = stream;
-        cameraFeed.play();
-
-        setCameraActive(true);
-        console.log("camera initialized");
-      })
-      .catch((error) => {
-        setCameraActive(false);
-        console.error(`Unable to access camera: ${error}`);
+  const getCameraFeed = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: true,
+        audio: false,
       });
+      let cameraFeed = cameraRef.current;
+      cameraFeed.srcObject = stream;
+      cameraFeed.play();
+
+      setCameraActive(true);
+      console.log("camera initialized");
+    } catch (error) {
+      setCameraActive(false);
+      console.error(`Unable to access camera: ${error}`);
+    }
   };
 
   const takePhoto = useCallback(() => {
     try {
-      if (cameraActive && cameraRef.current && photoRef.current) {
+      if (cameraActive && cameraRef.current) {
         const cameraFeed = cameraRef.current;
-        const photo = photoRef.current;
+        const canvas = document.createElement("canvas");
 
-        photo.width = cameraFeed.videoWidth;
-        photo.height = cameraFeed.videoHeight;
-        const context = photo.getContext("2d");
+        canvas.width = cameraFeed.videoWidth;
+        canvas.height = cameraFeed.videoHeight;
 
-        context.translate(photo.width, 0);
+        const context = canvas.getContext("2d");
+
+        context.translate(canvas.width, 0);
         context.scale(-1, 1);
-        context.drawImage(cameraFeed, 0, 0, photo.width, photo.height);
+        context.drawImage(cameraFeed, 0, 0, canvas.width, canvas.height);
 
-        const photoData = photo.toDataURL("image/png");
+        const photoData = canvas.toDataURL("image/png");
+        addPhoto(photoData);
         console.log("photo captured");
         // console.log(`photo captured : ${photoData}`);
-
-        addPhoto(photoData);
       }
     } catch (error) {
       console.error(`Unable to capture photo: ${error}`);
@@ -60,6 +61,13 @@ const Camera = () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [takePhoto]);
+
+  useEffect(() => {
+    let cameraFeed = cameraRef.current;
+    return () => {
+      cameraFeed.current?.getTracks().forEach((track) => track.stop());
+    };
+  }, []);
 
   return (
     <div>
