@@ -18,14 +18,14 @@ const Photobooth = () => {
 
   return (
     <>
-      <main className="relative flex flex-row items-center justify-center align-middle m-10">
-        <aside className="absolute left-0">Filters</aside>
+      <main className="flex items-center justify-between w-screen h-screen px-10">
+        <aside className="bg-blue-300 w-50">Filters</aside>
 
-        <section>
+        <section className="flex-1 flex items-center justify-center">
           <Camera addPhoto={addPhoto} />
         </section>
 
-        <aside className="absolute right-0">
+        <aside className="bg-blue-300 w-50">
           <Gallery photos={photos} />
         </aside>
       </main>
