@@ -5,6 +5,7 @@ import Settings from "../components/Settings";
 
 const Photobooth = () => {
   const [photos, setPhotos] = useState([]);
+  const [filter, setFilter] = useState("none");
 
   const addPhoto = useCallback((photoData) => {
     try {
@@ -21,11 +22,11 @@ const Photobooth = () => {
     <>
       <main className="flex items-center justify-around w-screen h-screen p-10">
         <aside className="h-full w-full max-w-[20vw]">
-          <Settings />
+          <Settings selected={filter} onSelect={setFilter} />
         </aside>
 
         <section className="flex-1 flex items-center justify-center">
-          <Camera addPhoto={addPhoto} />
+          <Camera addPhoto={addPhoto} filter={filter} />
         </section>
 
         <aside className="h-full w-full max-w-[20vw]">

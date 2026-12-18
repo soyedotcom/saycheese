@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect, useCallback } from "react";
+import { filters } from "../utils/filters";
 
-const Camera = ({ addPhoto }) => {
+const Camera = ({ addPhoto, filter }) => {
   const cameraRef = useRef(null);
   const [cameraActive, setCameraActive] = useState(false);
 
@@ -33,6 +34,7 @@ const Camera = ({ addPhoto }) => {
 
         const context = canvas.getContext("2d");
 
+        context.filter = filters[filter];
         context.translate(canvas.width, 0);
         context.scale(-1, 1);
         context.drawImage(cameraFeed, 0, 0, canvas.width, canvas.height);
@@ -45,7 +47,7 @@ const Camera = ({ addPhoto }) => {
     } catch (error) {
       console.error(`Unable to capture photo: ${error}`);
     }
-  }, [cameraActive, addPhoto]);
+  }, [cameraActive, addPhoto, filter]);
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -78,6 +80,7 @@ const Camera = ({ addPhoto }) => {
           <div className="flex justify-center items-center relative w-[35vw] overflow-hidden aspect-square bg-black">
             <video
               ref={cameraRef}
+              style={{ filter: filters[filter] }}
               className="absolute inset-0 object-cover w-full h-full scale-x-[-1]"
             ></video>
           </div>
