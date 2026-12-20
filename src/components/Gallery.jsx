@@ -1,16 +1,18 @@
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 
 const Gallery = ({ photos }) => {
   useEffect(() => {
     console.log(photos);
   }, [photos]);
 
+  const [randomAngle] = useState(() => Math.random() * 10);
+
   return (
     <>
       <section className="flex flex-col items-center gap-5 h-full ">
         <div className="relative flex flex-col gap-5 p-5 w-full h-full items-center justify-center">
           {photos.map((photo, index) => {
-            const angle = Math.floor(Math.random() * 10);
+            const angle = Math.floor(randomAngle);
             const rotation = index % 2 === 0 ? angle : -angle;
 
             return (
