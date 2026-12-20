@@ -10,7 +10,7 @@ const Gallery = ({ photos }) => {
       <section className="flex flex-col items-center gap-5 h-full ">
         <div className="flex flex-col gap-5 p-5 overflow-y-auto scrollbar-thin shadow-md rounded-md w-full items-center">
           {photos.map((photo, index) => (
-            <div key={index} className="bg-white p-3 pb-15">
+            <div key={index} className="bg-white p-3 pb-[5vh]">
               <img
                 className="object-cover w-[15vw] max-w-45 aspect-square"
                 src={photo}
