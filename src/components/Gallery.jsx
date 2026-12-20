@@ -22,7 +22,7 @@ const Gallery = ({ photos }) => {
                 className={`bg-white absolute p-3 pb-[5vh] z${index + 1} shadow-md`}
               >
                 <img
-                  className="object-cover w-[15vw] max-w-45 aspect-square"
+                  className="object-cover w-[18vw] max-w-60 aspect-square"
                   src={photo}
                   alt={`photo ${index}`}
                 />

@@ -2,7 +2,7 @@ import { filters } from "../utils/filters";
 
 const Settings = ({ selected, onSelect }) => {
   return (
-    <section className="flex flex-col items-center justify-center text-center p-5 gap-5 h-full overflow-y-auto scrollbar-thin shadow-md rounded-md">
+    <section className="flex flex-col items-center justify-center text-center p-5 gap-5 h-full">
       {Object.keys(filters).map((name) => (
         <button
           key={name}
