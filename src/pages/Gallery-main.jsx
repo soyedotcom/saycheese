@@ -7,7 +7,7 @@ const GalleryMain = () => {
   return (
     <>
       <main className=" flex justify-center m-3">
-        <section className="grid grid-cols-4 gap-5">
+        <section className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
           {photos.map((photo, index) => (
             <a href={photo} download={`photo-${index + 1}`}>
               <div className="bg-white p-3 pb-[8vh]">
