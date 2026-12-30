@@ -5,6 +5,7 @@ import { filters } from "../utils/filters";
 const Camera = ({ filter }) => {
   const { addPhoto } = useContext(PhotoContext);
   const cameraRef = useRef(null);
+  const streamRef = useRef(null);
   const [cameraActive, setCameraActive] = useState(false);
 
   const getCameraFeed = async () => {
@@ -13,9 +14,10 @@ const Camera = ({ filter }) => {
         video: true,
         audio: false,
       });
+      streamRef.current = stream;
       let cameraFeed = cameraRef.current;
       cameraFeed.srcObject = stream;
-      cameraFeed.play();
+      await cameraFeed.play();
 
       setCameraActive(true);
       console.log("camera initialized");
@@ -67,9 +69,9 @@ const Camera = ({ filter }) => {
   }, [takePhoto]);
 
   useEffect(() => {
-    let cameraFeed = cameraRef.current;
     return () => {
-      cameraFeed.current?.getTracks().forEach((track) => track.stop());
+      streamRef.current?.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
     };
   }, []);
 
