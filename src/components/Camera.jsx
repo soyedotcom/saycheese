@@ -1,7 +1,9 @@
-import { useRef, useState, useEffect, useCallback } from "react";
+import { useRef, useState, useEffect, useCallback, useContext } from "react";
+import { PhotoContext } from "../context/PhotoContext";
 import { filters } from "../utils/filters";
 
-const Camera = ({ addPhoto, filter }) => {
+const Camera = ({ filter }) => {
+  const { addPhoto } = useContext(PhotoContext);
   const cameraRef = useRef(null);
   const [cameraActive, setCameraActive] = useState(false);
 

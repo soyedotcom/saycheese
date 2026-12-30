@@ -1,6 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
+import { PhotoContext } from "../context/PhotoContext";
+import { Link } from "react-router";
 
-const Gallery = ({ photos }) => {
+const Gallery = () => {
+  const { photos } = useContext(PhotoContext);
+
   useEffect(() => {
     console.log(photos);
   }, [photos]);
@@ -31,9 +35,12 @@ const Gallery = ({ photos }) => {
           })}
         </div>
 
-        <button className="w-full text-center bg-violet-400 rounded-md p-2 hover:cursor-pointer">
+        <Link
+          to="/gallery"
+          className="w-full text-center bg-violet-400 rounded-md p-2 hover:cursor-pointer"
+        >
           Save All
-        </button>
+        </Link>
       </section>
     </>
   );
