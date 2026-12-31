@@ -5,10 +5,12 @@ const NavBar = () => {
     <>
       <nav className="flex items-center justify-between py-4 px-10">
         <section>
-          saycheese | <span className="text-red-500">v0.0.1</span>
+          <Link className="hover:cursor-pointer" to="/">
+            saycheese | <span className="text-red-500">v0.0.1</span>
+          </Link>
         </section>
 
-        <section className="flex gap-10">
+        <section className="flex gap-[5vw]">
           <Link className="hover:cursor-pointer" to="/">
             home
           </Link>
