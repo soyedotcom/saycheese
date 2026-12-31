@@ -1,0 +1,27 @@
+import { Link } from "react-router";
+
+const NavBar = () => {
+  return (
+    <>
+      <nav className="flex items-center justify-between py-4 px-10">
+        <section>saycheese</section>
+
+        <section className="flex gap-10">
+          <Link className="hover:cursor-pointer" to="/">
+            home
+          </Link>
+          <Link className="hover:cursor-pointer" to="/photobooth">
+            photobooth
+          </Link>
+          <Link className="hover:cursor-pointer" to="/gallery">
+            gallery
+          </Link>
+        </section>
+
+        <section>settings</section>
+      </nav>
+    </>
+  );
+};
+
+export default NavBar;
