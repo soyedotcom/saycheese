@@ -1,4 +1,5 @@
 import { useState } from "react";
+import NavBar from "../components/NavBar";
 import Camera from "../components/Camera";
 import Gallery from "../components/PhotoStack";
 import Settings from "../components/Settings";
@@ -8,18 +9,22 @@ const Photobooth = () => {
 
   return (
     <>
-      <main className="flex items-center justify-around w-screen h-screen p-10">
-        <aside className="h-full w-full max-w-[20vw]">
-          <Settings selected={filter} onSelect={setFilter} />
-        </aside>
+      <main className="flex flex-col w-screen h-dvh overflow-hidden">
+        <NavBar />
 
-        <section className="flex-1 flex items-center justify-center">
-          <Camera filter={filter} />
+        <section className="flex flex-1 min-h-0 px-15">
+          <aside className="shrink-0">
+            <Settings selected={filter} onSelect={setFilter} />
+          </aside>
+
+          <section className="flex-1">
+            <Camera filter={filter} />
+          </section>
+
+          <aside className="shrink-0">
+            <Gallery />
+          </aside>
         </section>
-
-        <aside className="h-full w-full max-w-[20vw]">
-          <Gallery />
-        </aside>
       </main>
     </>
   );

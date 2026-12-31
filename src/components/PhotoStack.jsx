@@ -13,8 +13,8 @@ const PhotoStack = () => {
 
   return (
     <>
-      <section className="flex flex-col items-center gap-5 h-full ">
-        <div className="relative flex flex-col gap-5 p-5 w-full h-full items-center justify-center">
+      <section className="flex flex-col items-center h-full gap-5 p-5 w-56">
+        <div className="relative flex flex-1 flex-col w-full min-h-0 h-full items-center justify-center">
           {photos.map((photo, index) => {
             const angle = Math.floor(randomAngle);
             const rotation = index % 2 === 0 ? angle : -angle;
@@ -23,10 +23,10 @@ const PhotoStack = () => {
               <div
                 key={index}
                 style={{ transform: `rotate(${rotation}deg)` }}
-                className={`bg-white absolute p-3 pb-[5vh] z${index + 1} shadow-md`}
+                className={`bg-white absolute rounded-xs p-3 pb-[5vh] z${index + 1} shadow-md`}
               >
                 <img
-                  className="object-cover w-[18vw] max-w-60 aspect-square"
+                  className="object-cover w-[18vw] max-w-60 aspect-square rounded-xs"
                   src={photo}
                   alt={`photo ${index}`}
                 />
@@ -37,7 +37,7 @@ const PhotoStack = () => {
 
         <Link
           to="/gallery"
-          className="w-full text-center bg-violet-400 rounded-md p-2 hover:cursor-pointer"
+          className="shrink-0 w-full mt-auto text-center bg-violet-400 rounded-md p-2 hover:cursor-pointer"
         >
           Save All
         </Link>

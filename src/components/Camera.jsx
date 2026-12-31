@@ -76,39 +76,37 @@ const Camera = ({ filter }) => {
   }, []);
 
   return (
-    <div className="flex flex-col gap-5 items-center">
-      <section className="flex gap-10 items-center">
-        <div className="flex flex-col items-center gap-5">
-          <h1>SMILE AND SAY CHEESE</h1>
+    <div className="flex flex-col gap-5 items-center h-full w-full min-h-0">
+      
 
-          <div className="flex justify-center items-center relative w-[35vw] overflow-hidden aspect-square rounded-xl bg-black">
-            <video
-              ref={cameraRef}
-              style={{ filter: filters[filter] }}
-              className="absolute inset-0 object-cover rounded-xl w-full h-full scale-x-[-1]"
-            ></video>
-          </div>
-
-          <div>
-            {cameraActive ? (
-              <button
-                onClick={(e) => {
-                  takePhoto();
-                  e.preventDefault();
-                }}
-                className="bg-red-500 rounded-full mt-auto outline-2 outline-offset-2 w-12 h-12 hover:cursor-pointer"
-              ></button>
-            ) : (
-              <button
-                onClick={getCameraFeed}
-                className="hover:cursor-pointer bg-violet-400 p-2 rounded-md"
-              >
-                Start taking photos!
-              </button>
-            )}
-          </div>
+      <div className="flex flex-col gap-5 flex-1 w-full min-h-0 items-center justify-center">
+        <div className="relative max-w-full w-[35vw] overflow-hidden aspect-square rounded-xl bg-black">
+          <video
+            ref={cameraRef}
+            style={{ filter: filters[filter] }}
+            className="absolute inset-0 object-cover rounded-xl w-full h-full scale-x-[-1]"
+          ></video>
         </div>
-      </section>
+
+        <div className="shrink-0">
+          {cameraActive ? (
+            <button
+              onClick={(e) => {
+                takePhoto();
+                e.preventDefault();
+              }}
+              className="bg-red-500 rounded-full outline-2 outline-offset-2 w-12 h-12 hover:cursor-pointer"
+            ></button>
+          ) : (
+            <button
+              onClick={getCameraFeed}
+              className="hover:cursor-pointer bg-violet-400 p-2 rounded-md"
+            >
+              Start taking photos!
+            </button>
+          )}
+        </div>
+      </div>
     </div>
   );
 };
