@@ -4,7 +4,9 @@ const NavBar = () => {
   return (
     <>
       <nav className="flex items-center justify-between py-4 px-10">
-        <section>saycheese</section>
+        <section>
+          saycheese | <span className="text-red-500">v0.0.1</span>
+        </section>
 
         <section className="flex gap-10">
           <Link className="hover:cursor-pointer" to="/">
