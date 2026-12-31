@@ -2,7 +2,7 @@ import { useState, useEffect, useContext } from "react";
 import { PhotoContext } from "../context/PhotoContext";
 import { Link } from "react-router";
 
-const Gallery = () => {
+const PhotoStack = () => {
   const { photos } = useContext(PhotoContext);
 
   useEffect(() => {
@@ -46,4 +46,4 @@ const Gallery = () => {
   );
 };
 
-export default Gallery;
+export default PhotoStack;

@@ -1,12 +1,12 @@
 import { useContext } from "react";
 import { PhotoContext } from "../context/PhotoContext";
 
-const GalleryMain = () => {
+const Gallery = () => {
   const { photos } = useContext(PhotoContext);
 
   return (
     <>
-      <main className=" flex justify-center m-3">
+      <main className="flex items-center justify-around w-screen h-screen p-10">
         {console.log(photos)}
         {photos.length > 0 ? (
           <section className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
@@ -35,4 +35,4 @@ const GalleryMain = () => {
   );
 };
 
-export default GalleryMain;
+export default Gallery;

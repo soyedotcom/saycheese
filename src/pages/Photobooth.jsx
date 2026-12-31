@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Camera from "../components/Camera";
-import Gallery from "../components/Gallery";
+import Gallery from "../components/PhotoStack";
 import Settings from "../components/Settings";
 
 const Photobooth = () => {

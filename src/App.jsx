@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router";
-import GalleryMain from "./pages/Gallery-main";
+import Gallery from "./pages/Gallery";
 import Photobooth from "./pages/Photobooth";
 import Home from "./pages/Home";
 import "./App.css";
@@ -9,7 +9,7 @@ function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/photobooth" element={<Photobooth />} />
-      <Route path="/gallery" element={<GalleryMain />} />
+      <Route path="/gallery" element={<Gallery />} />
     </Routes>
   );
 }
