@@ -22,7 +22,7 @@ const NavBar = () => {
           </Link>
         </section>
 
-        <section>settings</section>
+        
       </nav>
     </>
   );
