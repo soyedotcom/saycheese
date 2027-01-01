@@ -5,17 +5,17 @@ import NavBar from "../components/NavBar";
 const Home = () => {
   return (
     <>
-      <main className="flex flex-col w-dwh h-dvh overflow-hidden">
+      <main className="flex flex-col w-dvw h-dvh overflow-hidden">
         <NavBar />
 
-        <div className="flex flex-col gap-20 py-10">
+        <div className="flex flex-1 min-h-0 flex-col items-center justify-center gap-10">
           <section>
-            <h1 className="text-center text-3xl font-bold pt-10 md:text-5xl lg:text-6xl">
+            <h1 className="text-center text-3xl font-bold md:text-5xl lg:text-6xl">
               Click the camera to start
             </h1>
           </section>
 
-          <div className="flex flex-col justify-center align-middle items-center h-full">
+          <div className="flex flex-col justify-center items-center gap-5">
             <ColourStrip />
             <PolaroidCam />
           </div>
