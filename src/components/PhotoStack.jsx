@@ -27,8 +27,9 @@ const PhotoStack = () => {
                 key={index}
                 style={{
                   transform: `rotate(${rotation}deg)`,
+                  zIndex: index,
                 }}
-                className={`absolute w-[90%] bg-white rounded-xs p-1.5 pb-5 lg:p-3 lg:pb-12 shadow-md z-${index + 1}`}
+                className={`absolute w-[90%] bg-white rounded-xs p-1.5 pb-5 lg:p-3 lg:pb-12 shadow-md`}
               >
                 <img
                   className="object-cover w-full aspect-square rounded-xs"
