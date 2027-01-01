@@ -13,7 +13,7 @@ const PhotoStack = () => {
 
   return (
     <>
-      <section className="flex flex-col items-center h-full gap-5 p-5 w-56">
+      <section className="flex flex-col items-center h-full gap-5 p-5 w-[20vw]">
         <div className="relative flex flex-1 flex-col w-full min-h-0 h-[35vw] items-center justify-center">
           {photos.map((photo, index) => {
             const angle = Math.floor(randomAngle);
