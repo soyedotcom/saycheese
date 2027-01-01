@@ -21,8 +21,6 @@ const NavBar = () => {
             gallery
           </Link>
         </section>
-
-        
       </nav>
     </>
   );

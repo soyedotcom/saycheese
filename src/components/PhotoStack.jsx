@@ -1,14 +1,10 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useContext } from "react";
 import { PhotoContext } from "../context/PhotoContext";
 import { Link } from "react-router";
 
 const PhotoStack = () => {
   const { photos } = useContext(PhotoContext);
   const [randomAngle] = useState(() => Math.random() * 10);
-
-  useEffect(() => {
-    console.log(photos);
-  }, [photos]);
 
   return (
     <>
