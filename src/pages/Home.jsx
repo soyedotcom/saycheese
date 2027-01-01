@@ -5,18 +5,20 @@ import NavBar from "../components/NavBar";
 const Home = () => {
   return (
     <>
-      <main className="flex flex-col w-screen h-screen">
+      <main className="flex flex-col w-dwh h-dvh overflow-hidden">
         <NavBar />
 
-        <section>
-          <h1 className="text-center text-3xl font-bold pt-10 md:text-5xl lg:text-6xl">
-            Click the camera to start
-          </h1>
-        </section>
+        <div className="flex flex-col gap-20 py-10">
+          <section>
+            <h1 className="text-center text-3xl font-bold pt-10 md:text-5xl lg:text-6xl">
+              Click the camera to start
+            </h1>
+          </section>
 
-        <div className="flex flex-col justify-center align-middle items-center h-full">
-          <ColourStrip />
-          <PolaroidCam />
+          <div className="flex flex-col justify-center align-middle items-center h-full">
+            <ColourStrip />
+            <PolaroidCam />
+          </div>
         </div>
       </main>
     </>

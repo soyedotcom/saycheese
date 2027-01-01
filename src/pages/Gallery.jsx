@@ -8,7 +8,7 @@ const Gallery = () => {
 
   return (
     <>
-      <main className="flex flex-col h-dvh w-screen gap-5">
+      <main className="flex flex-col w-dwh h-dvh gap-5">
         <NavBar />
 
         {photos.length > 0 ? (

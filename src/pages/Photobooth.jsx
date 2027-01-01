@@ -9,10 +9,10 @@ const Photobooth = () => {
 
   return (
     <>
-      <main className="flex flex-col w-screen h-dvh overflow-hidden">
+      <main className="flex flex-col w-dwh h-dvh overflow-hidden">
         <NavBar />
 
-        <section className="flex flex-1 min-h-0 px-15">
+        <section className="flex flex-1 justify-evenly min-h-0 px-15">
           <aside className="shrink-0">
             <Settings selected={filter} onSelect={setFilter} />
           </aside>
